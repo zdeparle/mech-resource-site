@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MechHub — Mechanical Engineering Resource Toolkit</title>
+  <meta name="description" content="Free mechanical engineering calculators, standards cheat sheets, and practical design resources." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>MechHub</h1>
+    <p>The practical mechanical engineering toolkit: fast calcs, standards context, and design-ready references.</p>
+    <div class="cta-row">
+      <a href="#calculators" class="btn">Use Calculators</a>
+      <a href="#resources" class="btn btn-secondary">Browse Resources</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="prompt" class="card">
+      <h2>Master Build Prompt (requested)</h2>
+      <textarea id="masterPrompt" rows="12" readonly></textarea>
+      <button class="btn" id="copyPrompt">Copy Prompt</button>
+    </section>
+
+    <section id="calculators">
+      <h2>Engineering Calculators</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Beam Deflection (Simply Supported, Center Load)</h3>
+          <label>Load P (N)<input id="beamP" type="number" value="1000"></label>
+          <label>Length L (m)<input id="beamL" type="number" value="2"></label>
+          <label>Elastic Modulus E (Pa)<input id="beamE" type="number" value="200000000000"></label>
+          <label>Second Moment I (m⁴)<input id="beamI" type="number" value="0.000001"></label>
+          <button class="btn" onclick="calcBeam()">Calculate</button>
+          <p id="beamOut" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h3>Unit Converter</h3>
+          <label>Value<input id="uVal" type="number" value="10"></label>
+          <label>Type
+            <select id="uType">
+              <option value="stress">Stress (MPa ↔ psi)</option>
+              <option value="length">Length (mm ↔ in)</option>
+              <option value="temp">Temperature (°C ↔ °F)</option>
+            </select>
+          </label>
+          <button class="btn" onclick="convertUnits()">Convert</button>
+          <p id="unitOut" class="result"></p>
+        </article>
+
+        <article class="card">
+          <h3>Bolt Tightening Torque (Approx.)</h3>
+          <label>Nominal Diameter d (m)<input id="boltD" type="number" value="0.01"></label>
+          <label>Preload F (N)<input id="boltF" type="number" value="12000"></label>
+          <label>Nut Factor K<input id="boltK" type="number" step="0.01" value="0.2"></label>
+          <button class="btn" onclick="calcTorque()">Calculate</button>
+          <p id="boltOut" class="result"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="resources" class="card">
+      <h2>High-Value Resources</h2>
+      <ul>
+        <li>Material property quick-lookup structure (yield, UTS, modulus, density)</li>
+        <li>GD&T visual guide starter map</li>
+        <li>DFM checklist for machined parts, sheet metal, and molded components</li>
+        <li>Failure mode mini-library (fatigue, buckling, wear, creep)</li>
+      </ul>
+      <p class="small">Note: Validate final engineering decisions against official standards and internal review processes.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for fast decisions, fewer spreadsheet errors, and better design reviews.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
